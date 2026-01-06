@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget - Map My Trip</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for better budget visualization */
+        .breakdown-chart {
+            margin-top: 20px;
+        }
+        
+        .chart-item {
+            margin-bottom: 15px;
+        }
+        
+        .chart-bar {
+            height: 25px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            transition: width 0.5s ease;
+        }
+        
+        .chart-bar.accommodation {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+        }
+        
+        .chart-bar.food {
+            background: linear-gradient(90deg, #4fd1c5 0%, #38b2ac 100%);
+        }
+        
+        .chart-bar.transportation {
+            background: linear-gradient(90deg, #f6ad55 0%, #ed8936 100%);
+        }
+        
+        .chart-bar.activities {
+            background: linear-gradient(90deg, #fc8181 0%, #f56565 100%);
+        }
+        
+        .chart-bar.miscellaneous {
+            background: linear-gradient(90deg, #68d391 0%, #48bb78 100%);
+        }
+        
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .chart-label .amount {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-item.total {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #6a11cb;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #6a11cb;
+        }
+        
+        .cost-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .cost-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .cost-table th {
+            background: #6a11cb;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .cost-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            color: #555;
+        }
+        
+        .cost-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .budget-planner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .budget-planner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Map My Trip</h1>
+                <ul class="nav-menu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="destination.html">Destinations</a></li>
+                    <li><a href="history.html">History & Culture</a></li>
+                    <li><a href="map.html">Map</a></li>
+                    <li><a href="budget.html" class="active">Budget</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Budget Allocation</h1>
+                <p>Plan and manage your travel expenses effectively</p>
+            </div>
+        </section>
+
+        <section class="budget-section">
+            <div class="container">
+                <div class="budget-planner">
+                    <div class="budget-form">
+                        <h3>Create Your Travel Budget</h3>
+                        <form id="budgetForm">
+                            <div class="form-group">
+                                <label for="destination">Destination</label>
+                                <select id="destination" name="destination" required>
+                                    <option value="">Select Destination</option>
+                                    <option value="paris">Paris, France</option>
+                                    <option value="tokyo">Tokyo, Japan</option>
+                                    <option value="bali">Bali, Indonesia</option>
+                                    <option value="rome">Rome, Italy</option>
+                                    <option value="newyork">New York, USA</option>
+                                    <option value="sydney">Sydney, Australia</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tripDuration">Trip Duration (days)</label>
+                                <input type="number" id="tripDuration" name="tripDuration" min="1" max="365" value="7" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="totalBudget">Total Budget ($)</label>
+                                <input type="number" id="totalBudget" name="totalBudget" min="100" step="100" value="2000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelers">Number of Travelers</label>
+                                <input type="number" id="travelers" name="travelers" min="1" max="20" value="2" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Calculate Budget</button>
+                        </form>
+                    </div>
+
+                    <div class="budget-summary">
+                        <h3>Budget Summary</h3>
+                        <div class="summary-card">
+                            <div class="summary-item">
+                                <span class="label">Destination:</span>
+                                <span class="value" id="summaryDestination">Not selected</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Duration:</span>
+                                <span class="value" id="summaryDuration">0 days</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Travelers:</span>
+                                <span class="value" id="summaryTravelers">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Budget per person:</span>
+                                <span class="value" id="summaryPerPerson">$0</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span class="label">Total Budget:</span>
+                                <span class="value" id="summaryTotal">$0</span>
+                            </div>
+                        </div>
+
+                        <div class="budget-breakdown">
+                            <h4>Budget Allocation</h4>
+                            <div class="breakdown-chart">
+                                <div class="chart-item">
+                                    <div class="chart-bar accommodation" style="width: 35%"></div>
+                                    <div class="chart-label">
+                                        <span>Accommodation: 35%</span>
+                                        <span class="amount" id="accommodationAmount">$0</span>
+                                    </div>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar food" style="width: 25%"></div>
+                                    <div class="chart-label">
+                                        <span>Food & Dining: 25%</span>
+                                        <span class="amount" id="foodAmount">$0</span>
+                                    </div>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar transportation" style="width: 15%"></div>
+                                    <div class="chart-label">
+                                        <span>Transportation: 15%</span>
+                                        <span class="amount" id="transportationAmount">$0</span>
+                                    </div>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar activities" style="width: 15%"></div>
+                                    <div class="chart-label">
+                                        <span>Activities: 15%</span>
+                                        <span class="amount" id="activitiesAmount">$0</span>
+                                    </div>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar miscellaneous" style="width: 10%"></div>
+                                    <div class="chart-label">
+                                        <span>Miscellaneous: 10%</span>
+                                        <span class="amount" id="miscellaneousAmount">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cost-estimates">
+                    <h3>Estimated Costs by Destination</h3>
+                    <div class="cost-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Destination</th>
+                                    <th>Accommodation (per night)</th>
+                                    <th>Food (per day)</th>
+                                    <th>Transportation (per day)</th>
+                                    <th>Activities (per day)</th>
+                                    <th>Total (per day)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Paris, France</td>
+                                    <td>$120 - $250</td>
+                                    <td>$40 - $80</td>
+                                    <td>$15 - $30</td>
+                                    <td>$30 - $60</td>
+                                    <td>$205 - $420</td>
+                                </tr>
+                                <tr>
+                                    <td>Tokyo, Japan</td>
+                                    <td>$100 - $200</td>
+                                    <td>$35 - $70</td>
+                                    <td>$10 - $25</td>
+                                    <td>$25 - $50</td>
+                                    <td>$170 - $345</td>
+                                </tr>
+                                <tr>
+                                    <td>Bali, Indonesia</td>
+                                    <td>$40 - $100</td>
+                                    <td>$15 - $30</td>
+                                    <td>$5 - $15</td>
+                                    <td>$20 - $40</td>
+                                    <td>$80 - $185</td>
+                                </tr>
+                                <tr>
+                                    <td>Rome, Italy</td>
+                                    <td>$90 - $180</td>
+                                    <td>$35 - $65</td>
+                                    <td>$10 - $20</td>
+                                    <td>$25 - $50</td>
+                                    <td>$160 - $315</td>
+                                </tr>
+                                <tr>
+                                    <td>New York, USA</td>
+                                    <td>$150 - $300</td>
+                                    <td>$45 - $90</td>
+                                    <td>$20 - $40</td>
+                                    <td>$40 - $80</td>
+                                    <td>$255 - $510</td>
+                                </tr>
+                                <tr>
+                                    <td>Sydney, Australia</td>
+                                    <td>$110 - $220</td>
+                                    <td>$40 - $75</td>
+                                    <td>$15 - $30</td>
+                                    <td>$30 - $60</td>
+                                    <td>$195 - $385</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Map My Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved budget if exists
+            loadSavedBudget();
+            
+            // Budget form submission
+            const budgetForm = document.getElementById('budgetForm');
+            if (budgetForm) {
+                budgetForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    calculateBudget();
+                });
+                
+                // Calculate budget when inputs change
+                const inputs = budgetForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.addEventListener('change', function() {
+                        calculateBudget();
+                    });
+                    input.addEventListener('input', function() {
+                        if (this.type === 'number') {
+                            calculateBudget();
+                        }
+                    });
+                });
+                
+                // Initial calculation
+                calculateBudget();
+            }
+            
+            // Logout functionality
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('budgetData');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Check authentication
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'index.html';
+            }
+            
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            function calculateBudget() {
+                const destinationSelect = document.getElementById('destination');
+                const destination = destinationSelect.options[destinationSelect.selectedIndex].text;
+                const duration = parseInt(document.getElementById('tripDuration').value) || 0;
+                const totalBudget = parseFloat(document.getElementById('totalBudget').value) || 0;
+                const travelers = parseInt(document.getElementById('travelers').value) || 1;
+                
+                // Calculate per person budget
+                const perPersonBudget = totalBudget / travelers;
+                
+                // Calculate category allocations (using standard travel budget percentages)
+                const accommodation = totalBudget * 0.35;
+                const food = totalBudget * 0.25;
+                const transportation = totalBudget * 0.15;
+                const activities = totalBudget * 0.15;
+                const miscellaneous = totalBudget * 0.10;
+                
+                // Update summary
+                document.getElementById('summaryDestination').textContent = destination || 'Not selected';
+                document.getElementById('summaryDuration').textContent = `${duration} days`;
+                document.getElementById('summaryTravelers').textContent = travelers;
+                document.getElementById('summaryPerPerson').textContent = `$${perPersonBudget.toFixed(2)}`;
+                document.getElementById('summaryTotal').textContent = `$${totalBudget.toFixed(2)}`;
+                
+                // Update category amounts
+                document.getElementById('accommodationAmount').textContent = `$${accommodation.toFixed(2)}`;
+                document.getElementById('foodAmount').textContent = `$${food.toFixed(2)}`;
+                document.getElementById('transportationAmount').textContent = `$${transportation.toFixed(2)}`;
+                document.getElementById('activitiesAmount').textContent = `$${activities.toFixed(2)}`;
+                document.getElementById('miscellaneousAmount').textContent = `$${miscellaneous.toFixed(2)}`;
+                
+                // Save to localStorage
+                const budgetData = {
+                    destination: document.getElementById('destination').value,
+                    destinationName: destination,
+                    duration: duration,
+                    totalBudget: totalBudget,
+                    travelers: travelers,
+                    perPersonBudget: perPersonBudget,
+                    categories: {
+                        accommodation: accommodation,
+                        food: food,
+                        transportation: transportation,
+                        activities: activities,
+                        miscellaneous: miscellaneous
+                    }
+                };
+                
+                localStorage.setItem('budgetData', JSON.stringify(budgetData));
+                
+                // Show success notification
+                showNotification('Budget calculated successfully!');
+            }
+            
+            function loadSavedBudget() {
+                const savedBudget = localStorage.getItem('budgetData');
+                if (savedBudget) {
+                    try {
+                        const budgetData = JSON.parse(savedBudget);
+                        
+                        // Set form values
+                        document.getElementById('destination').value = budgetData.destination || '';
+                        document.getElementById('tripDuration').value = budgetData.duration || 7;
+                        document.getElementById('totalBudget').value = budgetData.totalBudget || 2000;
+                        document.getElementById('travelers').value = budgetData.travelers || 2;
+                        
+                        // Trigger calculation
+                        setTimeout(() => {
+                            calculateBudget();
+                        }, 100);
+                    } catch (e) {
+                        console.error('Error loading saved budget:', e);
+                    }
+                }
+            }
+            
+            function showNotification(message, type = 'success') {
+                // Remove any existing notification
+                const existingNotification = document.querySelector('.budget-notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+                
+                const notification = document.createElement('div');
+                notification.className = `budget-notification notification-${type}`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#10b981' : '#f59e0b'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    z-index: 1000;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    animation: slideIn 0.3s ease-out;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Add animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-in';
+                    notification.style.transform = 'translateX(100%)';
+                    notification.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                        style.remove();
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

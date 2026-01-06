@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - Map My Trip</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Ensure map fills its container */
+        #mapFrame {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Map My Trip</h1>
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="/destination.html">Destinations</a></li>
+                <li><a href="history.html">History & Culture</a></li>
+                <li><a href="map.html" class="active">Map</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>Interactive Map</h1>
+            <p>Explore destinations and plan your journey with our interactive map</p>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+
+            <div class="map-container">
+                <!-- FILTER CONTROL PANEL -->
+                <div class="map-controls">
+                    <h3>Filter Destinations</h3>
+                    <div class="filter-options">
+                        <label><input type="checkbox" name="type" value="beach" checked> Beach</label>
+                        <label><input type="checkbox" name="type" value="mountain" checked> Mountain</label>
+                        <label><input type="checkbox" name="type" value="city" checked> City</label>
+                        <label><input type="checkbox" name="type" value="historical" checked> Historical</label>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="mapSearch" placeholder="Search destinations... Example: Goa">
+                        <button id="searchBtn" type="button">Search</button>
+                    </div>
+                </div>
+
+                <!-- GOOGLE MAP IFRAME (AUTO UPDATES ON SEARCH) -->
+                <div class="map-display">
+                    <iframe 
+                        id="mapFrame"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24131758.067886017!2d60.4724218025179!3d20.59368401591645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff036bd6e6f%3A0xa4a09c9d7f6285a!2sIndia!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- POPULAR DESTINATIONS -->
+            <div class="destination-list">
+                <h3>Popular Destinations</h3>
+                <div class="destination-cards-mini">
+
+                    <div class="destination-mini" data-location="Paris">
+                        <img src="paris.jpg" alt="Paris">
+                        <div class="destination-mini-info">
+                            <h4>Paris, France</h4>
+                            <p>City of Light</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-mini" data-location="Tokyo">
+                        <img src="tokyo.jpg" alt="Tokyo">
+                        <div class="destination-mini-info">
+                            <h4>Tokyo, Japan</h4>
+                            <p>Modern Metropolis</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-mini" data-location="Bali">
+                        <img src="bali.jpg" alt="Bali">
+                        <div class="destination-mini-info">
+                            <h4>Bali, Indonesia</h4>
+                            <p>Island Paradise</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-mini" data-location="Rome">
+                        <img src="rome.jpg" alt="Rome">
+                        <div class="destination-mini-info">
+                            <h4>Rome, Italy</h4>
+                            <p>Eternal City</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Map My Trip. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- SEARCH SCRIPT (NO API KEY NEEDED) -->
+<script>
+document.getElementById("searchBtn").addEventListener("click", function () {
+    let query = document.getElementById("mapSearch").value.trim();
+
+    if (query === "") {
+        alert("Please enter a destination.");
+        return;
+    }
+
+    // encode destination and load into Google Maps embed search
+    const encodedQuery = encodeURIComponent(query);
+
+    // NO API KEY NEEDED VERSION
+    document.getElementById("mapFrame").src =
+        `https://www.google.com/maps?q=${encodedQuery}&output=embed`;
+});
+
+// ALLOW ENTER KEY SEARCH
+document.getElementById("mapSearch").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+        document.getElementById("searchBtn").click();
+    }
+});
+</script>
+
+</body>
+</html>

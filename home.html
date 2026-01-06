@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MapMyTrip</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add some styling for clickable feature cards */
+        .feature-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Map My Trip</h1>
+                <ul class="nav-menu">
+                    <li><a href="./home.html" class="active">Home</a></li>
+                    <li><a href="./destination.html">Destinations</a></li>
+                    <li><a href="./history.html">History & Culture</a></li>
+                    <li><a href="./map.html">Map</a></li>
+                    <li><a href="./budget.html">Budget</a></li>
+                    <li><a href="./contact.html">Contact Us</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="beautifulbeach.jpg" alt="Beautiful Beach">
+                        <div class="carousel-caption">
+                            <h2>Discover Amazing Beaches</h2>
+                            <p>Explore the world's most beautiful coastal destinations</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Mountains.jpg" alt="Majestic Mountains">
+                        <div class="carousel-caption">
+                            <h2>Adventure in the Mountains</h2>
+                            <p>Experience breathtaking views and thrilling hikes</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Vibrant Cities.jpg" alt="Vibrant Cities">
+                        <div class="carousel-caption">
+                            <h2>Explore Vibrant Cities</h2>
+                            <p>Immerse yourself in urban culture and architecture</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control prev">&#10094;</button>
+                <button class="carousel-control next">&#10095;</button>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Our Guide?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <a href="map.html">
+                            <div class="feature-icon">🗺️</div>
+                            <h3>Detailed Maps</h3>
+                            <p>Interactive maps with all the important locations marked for your convenience.</p>
+                        </a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="budget.html">
+                            <div class="feature-icon">💰</div>
+                            <h3>Budget Planning</h3>
+                            <p>Plan your expenses with our comprehensive budget allocation tools.</p>
+                        </a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="history.html">
+                            <div class="feature-icon">🏛️</div>
+                            <h3>Cultural Insights</h3>
+                            <p>Learn about the history and culture of your destinations in detail.</p>
+                        </a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="contact.html">
+                            <div class="feature-icon">📞</div>
+                            <h3>24/7 Support</h3>
+                            <p>Our team is always ready to help you with any queries or issues.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Map My Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Make all feature cards clickable
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click event to all feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            featureCards.forEach(card => {
+                // If the card already has a link inside, skip
+                if (!card.querySelector('a')) {
+                    card.addEventListener('click', function() {
+                        // Determine which page to go to based on the card content
+                        const title = this.querySelector('h3').textContent;
+                        
+                        if (title.includes('Maps')) {
+                            window.location.href = 'map.html';
+                        } else if (title.includes('Budget')) {
+                            window.location.href = 'budget.html';
+                        } else if (title.includes('Cultural')) {
+                            window.location.href = 'history.html';
+                        } else if (title.includes('Support')) {
+                            window.location.href = 'contact.html';
+                        }
+                    });
+                }
+            });
+            
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

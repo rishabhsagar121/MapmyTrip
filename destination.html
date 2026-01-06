@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Map My Trip</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Modal styles for destination details */
+        .destination-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #6a11cb;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            border: none;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+        }
+
+        .modal-section h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #6a11cb;
+        }
+
+        .modal-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6a11cb;
+            border: 2px solid #6a11cb;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: #6a11cb;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+            }
+
+            .modal-body {
+                padding: 25px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Map My Trip</h1>
+                <ul class="nav-menu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="destination.html" class="active">Destinations</a></li>
+                    <li><a href="history.html">History & Culture</a></li>
+                    <li><a href="map.html">Map</a></li>
+                    <li><a href="budget.html">Budget</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Popular Destinations</h1>
+                <p>Explore our curated selection of amazing travel destinations</p>
+            </div>
+        </section>
+
+        <section class="destinations">
+            <div class="container">
+                <div class="destination-grid">
+                    <!-- Paris Card -->
+                    <div class="destination-card">
+                        <img src="paris.jpg" alt="Paris">
+                        <div class="destination-info">
+                            <h3>Paris, France</h3>
+                            <p>The City of Light, known for its art, fashion, gastronomy and culture.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Apr-Jun</span>
+                                <span class="detail">Budget: $1,000-$1,300+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('paris')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Tokyo Card -->
+                    <div class="destination-card">
+                        <img src="tokyo.jpg" alt="Tokyo">
+                        <div class="destination-info">
+                            <h3>Tokyo, Japan</h3>
+                            <p>A bustling metropolis blending ultramodern and traditional.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Mar-May</span>
+                                <span class="detail">Budget: $1,000-$1,350+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('tokyo')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Bali Card -->
+                    <div class="destination-card">
+                        <img src="bali.jpg" alt="Bali">
+                        <div class="destination-info">
+                            <h3>Bali, Indonesia</h3>
+                            <p>Famous for its volcanic mountains, iconic rice fields, beaches and coral reefs.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Apr-Oct</span>
+                                <span class="detail">Budget: $700-$1000+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('bali')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Rome Card -->
+                    <div class="destination-card">
+                        <img src="rome.jpg" alt="Rome">
+                        <div class="destination-info">
+                            <h3>Rome, Italy</h3>
+                            <p>The Eternal City with nearly 3,000 years of globally influential art, architecture and culture.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Apr-Jun</span>
+                                <span class="detail">Budget: $3,000-$5,000+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('rome')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- New York Card -->
+                    <div class="destination-card">
+                        <img src="newyork.jpg" alt="New York">
+                        <div class="destination-info">
+                            <h3>New York, USA</h3>
+                            <p>The city that never sleeps, with iconic landmarks and diverse culture.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Apr-Jun</span>
+                                <span class="detail">Budget: $1,800-$2,000+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('newyork')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Sydney Card -->
+                    <div class="destination-card">
+                        <img src="sydney.jpg" alt="Sydney">
+                        <div class="destination-info">
+                            <h3>Sydney, Australia</h3>
+                            <p>Famous for its harbourfront Sydney Opera House and iconic Harbour Bridge.</p>
+                            <div class="destination-details">
+                                <span class="detail">Best Time: Sep-Nov</span>
+                                <span class="detail">Budget: $900-$1,300+</span>
+                            </div>
+                            <button class="btn-primary" onclick="openDestinationModal('sydney')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Destination Modal -->
+    <div id="destinationModal" class="destination-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeDestinationModal()">&times;</button>
+            <div id="modalContent">
+                <!-- Content will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Map My Trip. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Destination data
+        const destinations = {
+            paris: {
+                title: "Paris, France",
+                subtitle: "The City of Light",
+                description: "Paris, France's capital, is a major European city and a global center for art, fashion, gastronomy and culture. Its 19th-century cityscape is crisscrossed by wide boulevards and the River Seine.",
+                highlights: [
+                    { icon: "🗼", title: "Eiffel Tower", desc: "Iconic iron lattice tower" },
+                    { icon: "🏛️", title: "Louvre Museum", desc: "World's largest art museum" },
+                    { icon: "⛪", title: "Notre-Dame", desc: "Medieval Catholic cathedral" },
+                    { icon: "🎨", title: "Art & Culture", desc: "Birthplace of Impressionism" }
+                ],
+                bestTime: "April to June",
+                budget: "$1,000 - $1,300+",
+                duration: "4-7 days recommended",
+                attractions: "Eiffel Tower, Louvre Museum, Notre-Dame Cathedral, Champs-Élysées, Montmartre"
+            },
+            tokyo: {
+                title: "Tokyo, Japan",
+                subtitle: "The Bustling Metropolis",
+                description: "Tokyo, Japan's busy capital, mixes the ultramodern and the traditional, from neon-lit skyscrapers to historic temples. The city is known for its vibrant pop culture and countless dining options.",
+                highlights: [
+                    { icon: "⛩️", title: "Senso-ji Temple", desc: "Tokyo's oldest temple" },
+                    { icon: "🗼", title: "Tokyo Skytree", desc: "World's tallest tower" },
+                    { icon: "🍣", title: "Sushi & Ramen", desc: "World-class cuisine" },
+                    { icon: "🎮", title: "Akihabara", desc: "Electronics & anime district" }
+                ],
+                bestTime: "March to May",
+                budget: "$1,000 - $1,350+",
+                duration: "5-8 days recommended",
+                attractions: "Shibuya Crossing, Tokyo Tower, Meiji Shrine, Harajuku, Shinjuku Gyoen"
+            },
+            bali: {
+                title: "Bali, Indonesia",
+                subtitle: "Island Paradise",
+                description: "Bali is a province of Indonesia and known for its forested volcanic mountains, iconic rice paddies, beaches and coral reefs. The island is home to spiritual spots like Ubud.",
+                highlights: [
+                    { icon: "🏖️", title: "Beautiful Beaches", desc: "White sand and surfing spots" },
+                    { icon: "🌾", title: "Rice Terraces", desc: "Tegalalang rice terraces" },
+                    { icon: "🛕", title: "Ancient Temples", desc: "Tanah Lot & Uluwatu" },
+                    { icon: "🧘", title: "Yoga & Wellness", desc: "Spiritual retreats" }
+                ],
+                bestTime: "April to October",
+                budget: "$700 - $1,000+",
+                duration: "7-10 days recommended",
+                attractions: "Ubud Monkey Forest, Tanah Lot Temple, Uluwatu Temple, Tegallalang Rice Terrace"
+            },
+            rome: {
+                title: "Rome, Italy",
+                subtitle: "The Eternal City",
+                description: "Rome, Italy's capital, is a sprawling, cosmopolitan city with nearly 3,000 years of globally influential art, architecture and culture on display. Ancient ruins stand alongside modern life.",
+                highlights: [
+                    { icon: "🏟️", title: "Colosseum", desc: "Ancient amphitheater" },
+                    { icon: "⛲", title: "Trevi Fountain", desc: "Baroque fountain" },
+                    { icon: "🏛️", title: "Roman Forum", desc: "Ancient city center" },
+                    { icon: "🍝", title: "Italian Cuisine", desc: "Authentic pasta & gelato" }
+                ],
+                bestTime: "April to June",
+                budget: "$3,000 - $5,000+",
+                duration: "4-6 days recommended",
+                attractions: "Colosseum, Vatican Museums, Pantheon, Roman Forum, Spanish Steps"
+            },
+            newyork: {
+                title: "New York, USA",
+                subtitle: "The City That Never Sleeps",
+                description: "New York City comprises 5 boroughs sitting where the Hudson River meets the Atlantic Ocean. At its core is Manhattan, a densely populated borough that's among the world's major commercial, financial and cultural centers.",
+                highlights: [
+                    { icon: "🗽", title: "Statue of Liberty", desc: "Iconic American symbol" },
+                    { icon: "🌃", title: "Times Square", desc: "Vibrant commercial hub" },
+                    { icon: "🌉", title: "Brooklyn Bridge", desc: "Historic suspension bridge" },
+                    { icon: "🎭", title: "Broadway Shows", desc: "World-class theater" }
+                ],
+                bestTime: "April to June",
+                budget: "$1,800 - $2,000+",
+                duration: "5-7 days recommended",
+                attractions: "Central Park, Empire State Building, Metropolitan Museum, One World Observatory"
+            },
+            sydney: {
+                title: "Sydney, Australia",
+                subtitle: "Harbour City",
+                description: "Sydney, capital of New South Wales and one of Australia's largest cities, is best known for its harbourfront Sydney Opera House, with a distinctive sail-like design.",
+                highlights: [
+                    { icon: "🏛️", title: "Sydney Opera House", desc: "Architectural masterpiece" },
+                    { icon: "🌉", title: "Harbour Bridge", desc: "Iconic steel arch bridge" },
+                    { icon: "🏖️", title: "Bondi Beach", desc: "Famous surf beach" },
+                    { icon: "🐨", title: "Taronga Zoo", desc: "Wildlife conservation" }
+                ],
+                bestTime: "September to November",
+                budget: "$900 - $1,300+",
+                duration: "5-7 days recommended",
+                attractions: "Sydney Opera House, Bondi Beach, Darling Harbour, Royal Botanic Garden"
+            }
+        };
+
+        // Function to open destination modal
+        function openDestinationModal(destinationId) {
+            const destination = destinations[destinationId];
+            const modal = document.getElementById('destinationModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Create modal content
+            modalContent.innerHTML = `
+                <div class="modal-header">
+                    <h2>${destination.title}</h2>
+                    <p class="modal-subtitle">${destination.subtitle}</p>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h3>About</h3>
+                        <p>${destination.description}</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Highlights</h3>
+                        <div class="modal-highlights">
+                            ${destination.highlights.map(highlight => `
+                                <div class="highlight-item">
+                                    <div class="highlight-icon">${highlight.icon}</div>
+                                    <h4>${highlight.title}</h4>
+                                    <p>${highlight.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                            <div>
+                                <h4>Best Time to Visit</h4>
+                                <p>${destination.bestTime}</p>
+                            </div>
+                            <div>
+                                <h4>Estimated Budget</h4>
+                                <p>${destination.budget}</p>
+                            </div>
+                            <div>
+                                <h4>Recommended Duration</h4>
+                                <p>${destination.duration}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Top Attractions</h3>
+                        <p>${destination.attractions}</p>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn-secondary" onclick="planTrip('${destinationId}')">
+                            Plan This Trip
+                        </button>
+                        <button class="btn-secondary" onclick="addToWishlist('${destinationId}')">
+                            Add to Wishlist
+                        </button>
+                        <button class="btn-primary" onclick="closeDestinationModal()">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close destination modal
+        function closeDestinationModal() {
+            const modal = document.getElementById('destinationModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Additional functions
+        function planTrip(destinationId) {
+            const destination = destinations[destinationId];
+            alert(`Starting to plan your trip to ${destination.title}! You'll be redirected to the budget planner.`);
+            window.location.href = 'budget.html?destination=' + destinationId;
+        }
+
+        function addToWishlist(destinationId) {
+            const destination = destinations[destinationId];
+            alert(`${destination.title} has been added to your wishlist!`);
+            // In a real app, you would save this to localStorage or send to server
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('destinationModal');
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeDestinationModal();
+                }
+            });
+            
+            // Close with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeDestinationModal();
+                }
+            });
+            
+            // Add logout and auth check from existing script
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.href = 'index.html';
+                });
+            }
+
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'index.html';
+            }
+
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
